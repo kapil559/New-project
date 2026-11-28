@@ -40,9 +40,7 @@ async function main() {
 }
 
 
- app.get("/",(req,res)=>{
-    res.send("running");
- });
+ 
 const store = MongoStore.default.create({
     mongoUrl: dbUrl,
     crypto: { secret: process.env.SECRET },
