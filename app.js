@@ -40,7 +40,9 @@ async function main() {
 }
 
 
- 
+ app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 const store = MongoStore.default.create({
     mongoUrl: dbUrl,
     crypto: { secret: process.env.SECRET },
