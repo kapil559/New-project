@@ -1,0 +1,67 @@
+<% layout('/layouts/boilerplate') -%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div class="row">
+       <div class="col-8 offset-2">
+    <h2>Create a New Listing</h2>
+
+   
+      
+    <form method="POST"
+     action="/listings/<%=listing._id%>?_method=PUT"
+       nonvalidate class="needs-validation"
+        enctype="multipart/form-data">
+        <!-- Added missing name attribute -->
+         <div class="mb-3"> 
+            <label for="title" class="form-lable">Title</label>
+            <input type="text" value="<%=listing.title%>" name="listing[title]" class="form-control">
+        </div>
+       
+      
+        <div class="mb-3">
+            <label for="description" class="form-lable">Description</label>
+            <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea> 
+        </div>
+        
+        
+        <div class="mb-3">
+            <label for="number" class="form-lable">Price</label>
+          <input type="number" value="<%= listing.price %>" name="listing[price]" class="form-control" required>
+        </div>
+        
+        
+        
+        <!-- Fixed type from "image" to "text" -->
+         <div class="mb-3">
+            <label for="image" class="form-lable">New Image</label>
+            <input type="file" name="image" class="form-control">
+        </div>
+        
+     
+        <div class="mb-3">
+            <label for="country" class="form-lable">Country</label>
+            <input type="text" value="<%= listing.country %>" name="listing[country]" class="form-control">
+        </div>
+        
+        
+        
+        <!-- Cleaned up duplicate types and added name="location" -->
+         <div class="mb-3">
+            <label for="location" class="form-lable">location</label>
+            <input type="text" value="<%= listing.location %>" name="listing[location]" class="form-control"></div>
+        
+
+        
+        <!-- Added missing submit button -->
+        <button type="submit" class=" btn btn-dark edit-btn">edit </button>
+    </form>
+    </div>
+    </div>
+</body>
+</html>
